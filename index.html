@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Binary Conversion Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔢 Number Conversion Challenge</h1>
+        <p class="subtitle">
+          Test your skills converting between Binary, Hexadecimal, and Decimal!
+        </p>
+      </header>
+
+      <div class="score-board" role="region" aria-label="Game statistics">
+        <div class="score-item">
+          <span class="score-label">Score</span>
+          <span class="score-value" id="score" aria-live="polite">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Streak</span>
+          <span class="score-value" id="streak" aria-live="polite">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Total</span>
+          <span class="score-value" id="total" aria-live="polite">0</span>
+        </div>
+      </div>
+
+      <div class="game-area">
+        <div
+          class="question-container"
+          role="region"
+          aria-label="Conversion question"
+        >
+          <div class="question-label">Convert this number:</div>
+          <div class="question-display" id="question">
+            <span class="number" id="questionNumber" aria-live="polite">0</span>
+            <span class="format" id="questionFormat" aria-live="polite"
+              >(decimal)</span
+            >
+          </div>
+          <div class="question-label">to:</div>
+          <div class="target-format" id="targetFormat" aria-live="polite">
+            binary
+          </div>
+        </div>
+
+        <div class="answer-container">
+          <label for="answerInput" class="sr-only">
+            Enter your answer in the target format
+          </label>
+          <input
+            type="text"
+            id="answerInput"
+            placeholder="Enter your answer..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Answer input"
+            aria-describedby="targetFormat"
+          />
+          <button id="submitBtn" class="submit-btn">Submit</button>
+        </div>
+
+        <div
+          class="feedback"
+          id="feedback"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+      </div>
+
+      <div
+        class="difficulty-selector"
+        role="group"
+        aria-label="Difficulty selection"
+      >
+        <label>Difficulty:</label>
+        <div role="radiogroup" aria-label="Select difficulty level">
+          <button
+            class="difficulty-btn active"
+            data-difficulty="easy"
+            role="radio"
+            aria-checked="true"
+          >
+            Easy (0-255)
+          </button>
+          <button
+            class="difficulty-btn"
+            data-difficulty="medium"
+            role="radio"
+            aria-checked="false"
+          >
+            Medium (0-4095)
+          </button>
+          <button
+            class="difficulty-btn"
+            data-difficulty="hard"
+            role="radio"
+            aria-checked="false"
+          >
+            Hard (0-65535)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
